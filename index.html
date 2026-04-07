@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JB Computers — The Name is Trust</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   JB COMPUTERS — Design System
+   Primary: #E8420A (JB Orange-Red)
+   Dark:    #1A1A1A
+   White:   #FFFFFF
+   Accent:  #FF6B3D (lighter orange)
+═══════════════════════════════════════ */
+:root {
+  --jb-red:     #E8420A;
+  --jb-red2:    #FF5722;
+  --jb-dark:    #111111;
+  --jb-dark2:   #1E1E1E;
+  --jb-dark3:   #2A2A2A;
+  --jb-gray:    #3A3A3A;
+  --jb-light:   #F5F5F5;
+  --jb-white:   #FFFFFF;
+  --jb-muted:   #888888;
+  --jb-border:  rgba(255,255,255,0.08);
+  --jb-card:    #1A1A1A;
+  --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-red: 0 4px 28px rgba(232,66,10,0.35);
+  --t: 0.22s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--jb-dark);color:var(--jb-white);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--jb-dark2)}
+::-webkit-scrollbar-thumb{background:var(--jb-red);border-radius:3px}
+
+/* ── NAVBAR ── */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(17,17,17,0.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--jb-border);
+  transition:all var(--t);
+}
+#navbar.scrolled{background:rgba(17,17,17,0.98);border-bottom-color:var(--jb-red)}
+.nav-inner{display:flex;align-items:center;gap:16px;height:68px}
+.nav-logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.nav-logo-box{
+  width:42px;height:42px;background:var(--jb-red);border-radius:var(--r-sm);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:1px;
+}
+.nav-logo-text{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:#fff}
+.nav-logo-sub{font-size:9px;color:var(--jb-muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:-4px}
+.nav-search{
+  flex:1;max-width:340px;position:relative;margin-left:auto;
+}
+.nav-search input{
+  width:100%;background:var(--jb-dark3);border:1px solid var(--jb-border);
+  border-radius:var(--r-xl);padding:9px 16px 9px 40px;
+  font-size:13px;color:#fff;outline:none;
+  transition:border-color var(--t);font-family:'Nunito',sans-serif;
+}
+.nav-search input::placeholder{color:var(--jb-muted)}
+.nav-search input:focus{border-color:var(--jb-red)}
+.nav-search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--jb-muted);font-size:14px}
+.nav-links{display:flex;align-items:center;gap:4px;margin-left:16px}
+.nav-links a{
+  padding:7px 13px;border-radius:var(--r-sm);font-size:13px;font-weight:600;
+  color:rgba(255,255,255,0.75);transition:all var(--t);white-space:nowrap;
+}
+.nav-links a:hover{color:#fff;background:var(--jb-dark3)}
+.nav-links a.active{color:var(--jb-red)}
+.nav-cart-btn{
+  position:relative;background:var(--jb-dark3);border:1px solid var(--jb-border);
+  color:#fff;padding:8px 14px;border-radius:var(--r-sm);
+  font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;
+  transition:all var(--t);flex-shrink:0;
+}
+.nav-cart-btn:hover{border-color:var(--jb-red);color:var(--jb-red)}
+.cart-badge{
+  position:absolute;top:-6px;right:-6px;
+  background:var(--jb-red);color:#fff;
+  width:18px;height:18px;border-radius:50%;
+  font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;
+}
+.nav-cta{
+  background:var(--jb-red);color:#fff;padding:9px 18px;
+  border-radius:var(--r-sm);font-size:13px;font-weight:800;
+  border:none;transition:all var(--t);flex-shrink:0;
+}
+.nav-cta:hover{background:var(--jb-red2);transform:translateY(-1px);box-shadow:var(--shadow-red)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+.hamburger span{width:22px;height:2px;background:#fff;border-radius:2px;transition:all var(--t)}
+.mobile-menu{
+  display:none;position:fixed;top:68px;left:0;right:0;z-index:999;
+  background:var(--jb-dark2);border-bottom:2px solid var(--jb-red);
+  padding:16px 24px;flex-direction:column;gap:4px;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:10px 12px;border-radius:var(--r-sm);font-weight:600;color:rgba(255,255,255,0.8);transition:all var(--t)}
+.mobile-menu a:hover{color:#fff;background:var(--jb-dark3)}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;position:relative;display:flex;align-items:center;
+  background:linear-gradient(135deg,#0d0d0d 0%,#1a0800 50%,#0d0d0d 100%);
+  overflow:hidden;padding-top:68px;
+}
+.hero-bg-pattern{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(232,66,10,0.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(232,66,10,0.08) 0%, transparent 40%),
+    linear-gradient(0deg, transparent 24%, rgba(232,66,10,0.03) 25%, rgba(232,66,10,0.03) 26%, transparent 27%);
+  background-size:auto, auto, 50px 50px;
+}
+.hero-grid-lines{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(232,66,10,0.05) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(232,66,10,0.05) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+.hero-glow{
+  position:absolute;right:-100px;top:50%;transform:translateY(-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle, rgba(232,66,10,0.15) 0%, transparent 70%);
+}
+.hero-content{position:relative;z-index:2;max-width:700px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(232,66,10,0.15);border:1px solid rgba(232,66,10,0.4);
+  padding:6px 14px;border-radius:var(--r-xl);
+  font-size:12px;font-weight:700;color:var(--jb-red);
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:20px;
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--jb-red);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(52px,8vw,96px);
+  line-height:0.92;letter-spacing:3px;
+  color:#fff;margin-bottom:16px;
+}
+.hero-title span{color:var(--jb-red)}
+.hero-sub{
+  font-size:clamp(15px,2vw,18px);color:rgba(255,255,255,0.65);
+  margin-bottom:32px;max-width:520px;line-height:1.7;font-weight:500;
+}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.btn-primary{
+  background:var(--jb-red);color:#fff;padding:14px 28px;
+  border-radius:var(--r-sm);font-size:14px;font-weight:800;border:none;
+  transition:all var(--t);display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary:hover{background:var(--jb-red2);transform:translateY(-2px);box-shadow:var(--shadow-red)}
+.btn-outline{
+  background:transparent;color:#fff;padding:14px 28px;
+  border-radius:var(--r-sm);font-size:14px;font-weight:700;
+  border:2px solid rgba(255,255,255,0.25);
+  transition:all var(--t);display:inline-flex;align-items:center;gap:8px;
+}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,0.05)}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap}
+.hero-stat{}
+.hero-stat-val{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--jb-red);letter-spacing:1px}
+.hero-stat-label{font-size:12px;color:var(--jb-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+.hero-visual{
+  position:absolute;right:0;top:50%;transform:translateY(-50%);
+  width:45%;max-width:580px;
+}
+.hero-img-frame{
+  position:relative;border-radius:var(--r-lg);overflow:hidden;
+  border:2px solid rgba(232,66,10,0.3);
+  box-shadow:0 0 60px rgba(232,66,10,0.2),0 20px 80px rgba(0,0,0,0.5);
+}
+.hero-img-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right, rgba(17,17,17,0.7) 0%, rgba(17,17,17,0) 60%);
+}
+.hero-img-badge{
+  position:absolute;bottom:16px;right:16px;
+  background:rgba(17,17,17,0.9);border:1px solid var(--jb-red);
+  border-radius:var(--r-md);padding:10px 16px;
+  font-size:12px;font-weight:700;color:#fff;
+}
+.hero-img-badge span{color:var(--jb-red)}
+
+/* ── JIO HIGHLIGHT ── */
+#jio-bar{
+  background:linear-gradient(90deg,var(--jb-red),#ff7043,var(--jb-red));
+  background-size:200% auto;animation:jioGrad 3s linear infinite;
+  padding:14px 0;overflow:hidden;
+}
+@keyframes jioGrad{to{background-position:200% center}}
+.jio-inner{display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap}
+.jio-item{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;white-space:nowrap}
+.jio-item svg{flex-shrink:0}
+.jio-divider{width:1px;height:20px;background:rgba(255,255,255,0.3)}
+
+/* ── SECTION COMMON ── */
+section{padding:80px 0}
+.section-label{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Fira Code',monospace;font-size:12px;font-weight:500;
+  color:var(--jb-red);text-transform:uppercase;letter-spacing:2px;
+  margin-bottom:12px;
+}
+.section-label::before{content:'//';opacity:0.5}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,54px);
+  letter-spacing:2px;line-height:1;margin-bottom:12px;
+}
+.section-sub{font-size:15px;color:rgba(255,255,255,0.55);max-width:520px;font-weight:500}
+.section-head{margin-bottom:48px}
+.section-head.center{text-align:center}
+.section-head.center .section-sub{margin:0 auto}
+
+/* ── SERVICES ── */
+#services{background:var(--jb-dark)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.service-card{
+  background:var(--jb-dark2);border:1px solid var(--jb-border);
+  border-radius:var(--r-lg);padding:28px;
+  transition:all var(--t);position:relative;overflow:hidden;cursor:default;
+}
+.service-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--jb-red);transform:scaleX(0);transform-origin:left;
+  transition:transform var(--t);
+}
+.service-card:hover{border-color:rgba(232,66,10,0.4);transform:translateY(-4px);box-shadow:var(--shadow)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{
+  width:52px;height:52px;background:rgba(232,66,10,0.12);border:1px solid rgba(232,66,10,0.25);
+  border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:18px;transition:all var(--t);
+}
+.service-card:hover .service-icon{background:rgba(232,66,10,0.2);border-color:rgba(232,66,10,0.5)}
+.service-name{font-size:16px;font-weight:800;margin-bottom:8px;color:#fff}
+.service-desc{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.6}
+.service-tag{
+  display:inline-block;margin-top:12px;
+  font-family:'Fira Code',monospace;font-size:10px;
+  color:var(--jb-red);border:1px solid rgba(232,66,10,0.3);
+  padding:2px 8px;border-radius:4px;
+}
+
+/* ── PRODUCTS ── */
+#products{background:var(--jb-dark2)}
+.filter-bar{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap;align-items:center}
+.filter-btn{
+  padding:8px 18px;border-radius:var(--r-xl);
+  border:1px solid var(--jb-border);background:transparent;
+  color:rgba(255,255,255,0.6);font-size:12px;font-weight:700;
+  cursor:pointer;transition:all var(--t);font-family:'Nunito',sans-serif;
+  text-transform:uppercase;letter-spacing:0.5px;
+}
+.filter-btn:hover,.filter-btn.active{
+  background:var(--jb-red);color:#fff;border-color:var(--jb-red);
+}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.product-card{
+  background:var(--jb-dark);border:1px solid var(--jb-border);
+  border-radius:var(--r-lg);overflow:hidden;
+  transition:all var(--t);
+}
+.product-card:hover{border-color:rgba(232,66,10,0.4);transform:translateY(-4px);box-shadow:var(--shadow)}
+.product-img{
+  height:180px;background:var(--jb-dark3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:64px;position:relative;overflow:hidden;
+}
+.product-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 60%,var(--jb-dark) 100%);
+}
+.product-badge{
+  position:absolute;top:10px;left:10px;
+  background:var(--jb-red);color:#fff;
+  font-size:10px;font-weight:800;padding:3px 8px;border-radius:4px;
+  text-transform:uppercase;letter-spacing:0.5px;z-index:1;
+}
+.product-body{padding:16px}
+.product-cat{font-family:'Fira Code',monospace;font-size:10px;color:var(--jb-red);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.product-name{font-size:15px;font-weight:800;margin-bottom:6px;color:#fff;line-height:1.3}
+.product-desc{font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:14px;line-height:1.5}
+.product-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.product-price{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--jb-red);letter-spacing:1px}
+.product-price span{font-family:'Nunito',sans-serif;font-size:11px;color:var(--jb-muted);font-weight:600}
+.add-cart-btn{
+  background:var(--jb-red);color:#fff;border:none;
+  padding:8px 14px;border-radius:var(--r-sm);
+  font-size:12px;font-weight:800;
+  transition:all var(--t);display:flex;align-items:center;gap:5px;
+}
+.add-cart-btn:hover{background:var(--jb-red2);transform:scale(1.05)}
+.add-cart-btn.added{background:#16a34a}
+
+/* ── WHY US ── */
+#why{background:var(--jb-dark)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.why-left{}
+.why-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.why-card{
+  background:var(--jb-dark2);border:1px solid var(--jb-border);
+  border-radius:var(--r-md);padding:20px;transition:all var(--t);
+}
+.why-card:hover{border-color:rgba(232,66,10,0.4);background:var(--jb-dark3)}
+.why-icon{font-size:28px;margin-bottom:10px}
+.why-title{font-size:14px;font-weight:800;color:#fff;margin-bottom:6px}
+.why-desc{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.5}
+.why-right{position:relative}
+.why-img-wrap{
+  border-radius:var(--r-lg);overflow:hidden;
+  border:2px solid rgba(232,66,10,0.25);
+  box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+.why-img-wrap img{width:100%;height:400px;object-fit:cover;display:block}
+.why-float-card{
+  position:absolute;bottom:-20px;left:-24px;
+  background:var(--jb-red);color:#fff;
+  border-radius:var(--r-md);padding:16px 20px;
+  box-shadow:var(--shadow-red);
+  font-weight:800;font-size:14px;min-width:180px;
+}
+.why-float-val{font-family:'Bebas Neue',sans-serif;font-size:38px;line-height:1;letter-spacing:1px}
+
+/* ── ABOUT ── */
+#about{background:var(--jb-dark2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-img-wrap{
+  border-radius:var(--r-lg);overflow:hidden;
+  border:2px solid rgba(232,66,10,0.3);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  position:relative;
+}
+.about-img-wrap img{width:100%;height:380px;object-fit:cover}
+.about-tag{
+  position:absolute;top:16px;left:16px;
+  background:var(--jb-red);color:#fff;
+  padding:6px 14px;border-radius:4px;
+  font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+}
+.about-content .section-head{margin-bottom:24px}
+.about-text{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.8;margin-bottom:20px}
+.about-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.about-info-item{background:var(--jb-dark);border:1px solid var(--jb-border);border-radius:var(--r-md);padding:14px 16px}
+.about-info-label{font-size:10px;color:var(--jb-red);font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.about-info-val{font-size:13px;font-weight:700;color:#fff;line-height:1.4}
+
+/* ── CONTACT ── */
+#contact{background:var(--jb-dark)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.contact-info{}
+.contact-item{
+  display:flex;gap:14px;padding:18px;
+  background:var(--jb-dark2);border:1px solid var(--jb-border);
+  border-radius:var(--r-md);margin-bottom:14px;
+  transition:border-color var(--t);
+}
+.contact-item:hover{border-color:rgba(232,66,10,0.35)}
+.contact-item-icon{
+  width:42px;height:42px;background:rgba(232,66,10,0.12);
+  border:1px solid rgba(232,66,10,0.25);border-radius:var(--r-sm);
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.contact-item-label{font-size:11px;color:var(--jb-red);font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.contact-item-val{font-size:13px;color:rgba(255,255,255,0.8);font-weight:600;line-height:1.5}
+.hours-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(232,66,10,0.12);border:1px solid rgba(232,66,10,0.3);
+  border-radius:4px;padding:3px 8px;font-size:11px;font-weight:700;color:var(--jb-red);
+  margin-top:6px;
+}
+.map-wrap{
+  border-radius:var(--r-lg);overflow:hidden;border:2px solid var(--jb-border);
+  height:200px;background:var(--jb-dark3);margin-top:14px;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:10px;
+}
+.map-wrap a{
+  background:var(--jb-red);color:#fff;padding:10px 22px;
+  border-radius:var(--r-sm);font-size:13px;font-weight:800;
+  transition:all var(--t);display:flex;align-items:center;gap:8px;
+}
+.map-wrap a:hover{background:var(--jb-red2)}
+.map-hint{font-size:12px;color:var(--jb-muted)}
+
+.contact-form-wrap{
+  background:var(--jb-dark2);border:1px solid var(--jb-border);
+  border-radius:var(--r-lg);padding:28px;
+}
+.form-title{font-size:20px;font-weight:800;margin-bottom:6px}
+.form-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.form-label{font-size:11px;font-weight:800;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.5px}
+.form-input{
+  background:var(--jb-dark);border:1px solid var(--jb-border);
+  border-radius:var(--r-sm);padding:11px 14px;
+  font-size:13px;color:#fff;outline:none;
+  transition:border-color var(--t);font-family:'Nunito',sans-serif;
+}
+.form-input::placeholder{color:var(--jb-muted)}
+.form-input:focus{border-color:var(--jb-red)}
+textarea.form-input{resize:vertical;min-height:100px}
+.form-submit{
+  width:100%;background:var(--jb-red);color:#fff;border:none;
+  padding:13px;border-radius:var(--r-sm);font-size:14px;font-weight:800;
+  transition:all var(--t);display:flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'Nunito',sans-serif;
+}
+.form-submit:hover{background:var(--jb-red2);box-shadow:var(--shadow-red);transform:translateY(-1px)}
+
+/* ── FOOTER ── */
+footer{background:var(--jb-dark2);border-top:1px solid var(--jb-border);padding:56px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand{}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.footer-logo-box{width:38px;height:38px;background:var(--jb-red);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:18px;color:#fff}
+.footer-logo-text{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px}
+.footer-tagline{font-family:'Fira Code',monospace;font-size:11px;color:var(--jb-red);margin-bottom:14px}
+.footer-desc{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7}
+.footer-col-title{font-size:11px;font-weight:800;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links a{font-size:13px;color:rgba(255,255,255,0.55);transition:color var(--t);font-weight:500}
+.footer-links a:hover{color:var(--jb-red)}
+.footer-contact-item{display:flex;align-items:start;gap:8px;margin-bottom:10px;font-size:13px;color:rgba(255,255,255,0.55)}
+.footer-contact-item svg{flex-shrink:0;margin-top:2px;color:var(--jb-red)}
+.footer-bottom{
+  border-top:1px solid var(--jb-border);padding:18px 0;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.3)}
+.footer-copy span{color:var(--jb-red)}
+.footer-bottom-links{display:flex;gap:16px}
+.footer-bottom-links a{font-size:12px;color:rgba(255,255,255,0.3);transition:color var(--t)}
+.footer-bottom-links a:hover{color:var(--jb-red)}
+
+/* ── CART DRAWER ── */
+.cart-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:2000;
+  display:none;backdrop-filter:blur(4px);
+}
+.cart-overlay.open{display:block}
+.cart-drawer{
+  position:fixed;top:0;right:0;bottom:0;width:380px;max-width:95vw;
+  background:var(--jb-dark2);border-left:1px solid var(--jb-border);
+  z-index:2001;display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform 0.3s ease;
+}
+.cart-drawer.open{transform:translateX(0)}
+.cart-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 24px;border-bottom:1px solid var(--jb-border);
+}
+.cart-head h3{font-size:18px;font-weight:800}
+.cart-close{background:var(--jb-dark3);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--t)}
+.cart-close:hover{background:var(--jb-red)}
+.cart-items{flex:1;overflow-y:auto;padding:16px 24px}
+.cart-empty{text-align:center;padding:48px 20px;color:rgba(255,255,255,0.3)}
+.cart-empty-icon{font-size:48px;margin-bottom:12px}
+.cart-item-row{
+  display:flex;gap:12px;padding:14px 0;
+  border-bottom:1px solid var(--jb-border);
+}
+.cart-item-emoji{font-size:28px;width:44px;height:44px;background:var(--jb-dark3);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:13px;font-weight:700;margin-bottom:3px}
+.cart-item-price{font-size:13px;font-weight:800;color:var(--jb-red)}
+.cart-item-remove{background:none;border:none;color:rgba(255,255,255,0.3);cursor:pointer;font-size:16px;transition:color var(--t);padding:4px}
+.cart-item-remove:hover{color:var(--jb-red)}
+.cart-qty-ctrl{display:flex;align-items:center;gap:8px;margin-top:6px}
+.cart-qty-btn{width:24px;height:24px;background:var(--jb-dark3);border:1px solid var(--jb-border);border-radius:4px;color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--t)}
+.cart-qty-btn:hover{border-color:var(--jb-red);color:var(--jb-red)}
+.cart-qty-val{font-size:13px;font-weight:700;min-width:20px;text-align:center}
+.cart-footer{padding:20px 24px;border-top:1px solid var(--jb-border)}
+.cart-total-row{display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px;color:rgba(255,255,255,0.6)}
+.cart-total-big{display:flex;justify-content:space-between;font-size:20px;font-weight:800;padding:10px 0;border-top:1px solid var(--jb-border);margin-bottom:14px}
+.cart-total-big span:last-child{color:var(--jb-red)}
+.cart-checkout-btn{
+  width:100%;background:var(--jb-red);color:#fff;border:none;
+  padding:14px;border-radius:var(--r-sm);font-size:14px;font-weight:800;
+  transition:all var(--t);margin-bottom:8px;font-family:'Nunito',sans-serif;
+}
+.cart-checkout-btn:hover{background:var(--jb-red2)}
+.cart-print-btn{
+  width:100%;background:transparent;color:rgba(255,255,255,0.6);
+  border:1px solid var(--jb-border);
+  padding:11px;border-radius:var(--r-sm);font-size:13px;font-weight:700;
+  transition:all var(--t);font-family:'Nunito',sans-serif;
+}
+.cart-print-btn:hover{border-color:rgba(255,255,255,0.4);color:#fff}
+
+/* ── BILL PRINT ── */
+@media print{
+  body>*:not(#print-area){display:none!important}
+  #print-area{display:block!important}
+}
+#print-area{display:none;max-width:400px;margin:20px auto;padding:24px;font-family:'Courier New',monospace;color:#000}
+.print-header{text-align:center;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #000}
+.print-biz-name{font-size:20px;font-weight:900;letter-spacing:2px}
+.print-tagline{font-size:11px;margin-top:2px}
+.print-address{font-size:10px;color:#555;margin-top:6px;line-height:1.5}
+.print-divider{border-top:1px dashed #000;margin:10px 0}
+.print-table{width:100%;border-collapse:collapse;font-size:11px}
+.print-table th{text-align:left;padding:4px 0;border-bottom:1px solid #000}
+.print-table td{padding:4px 0}
+.print-table td:last-child{text-align:right}
+.print-total{font-size:14px;font-weight:900;display:flex;justify-content:space-between;padding-top:8px;border-top:2px solid #000;margin-top:8px}
+.print-footer{text-align:center;font-size:10px;color:#555;margin-top:16px;padding-top:10px;border-top:1px dashed #000}
+
+/* ── TOAST ── */
+.toast-wrap{position:fixed;bottom:24px;right:24px;z-index:3000;display:flex;flex-direction:column;gap:8px}
+.toast{
+  background:var(--jb-dark2);border:1px solid var(--jb-border);
+  border-left:4px solid var(--jb-red);border-radius:var(--r-md);
+  padding:12px 18px;font-size:13px;font-weight:600;color:#fff;
+  box-shadow:var(--shadow);min-width:240px;
+  animation:toastIn 0.25s ease;
+}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.toast.success{border-left-color:#16a34a}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(24px);transition:all 0.55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero-visual{display:none}
+  .hero-content{max-width:100%}
+  .why-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .why-right{order:-1}
+  .why-float-card{position:static;margin-top:16px;display:inline-block}
+}
+@media(max-width:768px){
+  section{padding:56px 0}
+  .nav-links,.nav-search{display:none}
+  .hamburger{display:flex}
+  .services-grid,.products-grid{grid-template-columns:1fr 1fr}
+  .hero-stats{gap:20px}
+  .hero-stat-val{font-size:28px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .form-row{grid-template-columns:1fr}
+  .why-features,.about-info-grid{grid-template-columns:1fr}
+}
+@media(max-width:500px){
+  .services-grid,.products-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column}
+  .btn-primary,.btn-outline{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-box">JB</div>
+        <div>
+          <div class="nav-logo-text">JB COMPUTERS</div>
+          <div class="nav-logo-sub">The Name is Trust</div>
+        </div>
+      </a>
+      <div class="nav-search">
+        <span class="nav-search-icon">🔍</span>
+        <input type="text" placeholder="Search products & services..." id="searchInput" oninput="filterProducts(this.value)">
+      </div>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="nav-cart-btn" onclick="toggleCart()">
+        🛒 Cart
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <a href="tel:+919272956183" class="nav-cta">📞 Call Now</a>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#products" onclick="toggleMenu()">Products</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="tel:+919272956183">📞 +91 9272956183</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-glow"></div>
+  <div class="container" style="position:relative;z-index:2;width:100%">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Now Open — 10:00 AM to 9:00 PM
+      </div>
+      <h1 class="hero-title">
+        TRUSTED<br>
+        IT &amp; <span>SECURITY</span><br>
+        SOLUTIONS
+      </h1>
+      <p class="hero-sub">Your one-stop destination for cybersecurity, internet services, and tech devices in Chhatrapati Sambhajinagar.</p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-primary">🛡️ Explore Services</a>
+        <a href="#products" class="btn-outline">🛒 Shop Now</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-val">500+</div>
+          <div class="hero-stat-label">Happy Clients</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">10+</div>
+          <div class="hero-stat-label">Years Experience</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">24/7</div>
+          <div class="hero-stat-label">Support</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">100%</div>
+          <div class="hero-stat-label">Trusted</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-frame">
+      <div style="height:500px;background:linear-gradient(135deg,#1a1a1a,#2a0e00);display:flex;align-items:center;justify-content:center;font-size:80px;">🖥️</div>
+      <div class="hero-img-overlay"></div>
+      <div class="hero-img-badge">Shop No 13, CIDCO<br><span>Beside Lenskart</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ JIO BAR ═══ -->
+<div id="jio-bar">
+  <div class="jio-inner">
+    <div class="jio-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M1.5 8.5a13 13 0 0121 0M5 12a10 10 0 0114 0M8.5 15.5a6 6 0 017 0M12 19h.01"/></svg>
+      🔵 Jio Fiber — Ultra-Fast Broadband
+    </div>
+    <div class="jio-divider"></div>
+    <div class="jio-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91"/></svg>
+      📡 Jio Air Fiber — Wireless 5G Home Broadband
+    </div>
+    <div class="jio-divider"></div>
+    <div class="jio-item">🌐 Authorized ISP Partner — Contact us today!</div>
+  </div>
+</div>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">OUR SERVICES</h2>
+      <p class="section-sub">Expert IT solutions, cybersecurity, and internet services for homes and businesses.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🛡️</div>
+        <div class="service-name">Cybersecurity Services</div>
+        <div class="service-desc">Complete threat prevention, vulnerability assessment, and security audits to protect your digital assets.</div>
+        <div class="service-tag">Residential &amp; Commercial</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔒</div>
+        <div class="service-name">Network Security</div>
+        <div class="service-desc">Security architecture design, firewall setup, and network monitoring to keep your infrastructure safe.</div>
+        <div class="service-tag">Enterprise Grade</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">☁️</div>
+        <div class="service-name">Cloud &amp; Remote Access</div>
+        <div class="service-desc">Secure cloud migration, remote access setup, and VPN solutions for modern businesses.</div>
+        <div class="service-tag">Cloud Security</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🖥️</div>
+        <div class="service-name">Centralized IT Management</div>
+        <div class="service-desc">Unified IT management for multi-device environments, software deployment, and system monitoring.</div>
+        <div class="service-tag">Business Solutions</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">💾</div>
+        <div class="service-name">Data Recovery</div>
+        <div class="service-desc">Professional data recovery from damaged drives, lost partitions, and corrupted storage devices.</div>
+        <div class="service-tag">Emergency Services</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">💡</div>
+        <div class="service-name">IT Consulting</div>
+        <div class="service-desc">Strategic IT planning, technology roadmaps, and expert advice for businesses of all sizes.</div>
+        <div class="service-tag">Expert Guidance</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🌐</div>
+        <div class="service-name">Internet Services (ISP)</div>
+        <div class="service-desc">Jio Fiber, Jio Air Fiber, and other broadband solutions with fast installation and support.</div>
+        <div class="service-tag">Jio Authorized Partner</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📹</div>
+        <div class="service-name">CCTV Installation</div>
+        <div class="service-desc">Professional CCTV system installation, setup, and maintenance for homes and businesses.</div>
+        <div class="service-tag">Surveillance Systems</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRODUCTS ═══ -->
+<section id="products">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Tech Store</div>
+      <h2 class="section-title">OUR PRODUCTS</h2>
+      <p class="section-sub">Quality hardware, electronics, and refurbished devices at the best prices.</p>
+    </div>
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" onclick="setFilter('all',this)">All Products</button>
+      <button class="filter-btn" onclick="setFilter('security',this)">🔒 Security</button>
+      <button class="filter-btn" onclick="setFilter('internet',this)">🌐 Internet</button>
+      <button class="filter-btn" onclick="setFilter('gaming',this)">🎮 Gaming</button>
+      <button class="filter-btn" onclick="setFilter('refurbished',this)">♻️ Refurbished</button>
+      <button class="filter-btn" onclick="setFilter('laptops',this)">💻 Laptops</button>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY CHOOSE US ═══ -->
+<section id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-left reveal">
+        <div class="section-label">Why JB</div>
+        <h2 class="section-title">WHY CHOOSE US?</h2>
+        <p class="section-sub">We've been serving Chhatrapati Sambhajinagar's tech needs with trust, expertise, and care since day one.</p>
+        <div class="why-features">
+          <div class="why-card">
+            <div class="why-icon">🏆</div>
+            <div class="why-title">Trusted Services</div>
+            <div class="why-desc">Years of proven track record with 500+ satisfied customers.</div>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">💰</div>
+            <div class="why-title">Affordable Pricing</div>
+            <div class="why-desc">Best prices in the market without compromising on quality.</div>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">👨‍💻</div>
+            <div class="why-title">Expert Support</div>
+            <div class="why-desc">Certified professionals available for immediate assistance.</div>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🔐</div>
+            <div class="why-title">Secure Solutions</div>
+            <div class="why-desc">Enterprise-grade security for residential and commercial needs.</div>
+          </div>
+        </div>
+      </div>
+      <div class="why-right reveal">
+        <div class="why-img-wrap">
+          <div style="height:400px;background:linear-gradient(135deg,#1a0800,#2d1100);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px">
+            <div style="font-size:80px">🛡️</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:rgba(255,255,255,0.8)">SHOP NO 13</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.45);text-align:center;padding:0 24px">Rajsarthi Apartment, Beside Lenskart<br>CIDCO, Chhatrapati Sambhajinagar</div>
+            <div style="background:var(--jb-red);color:#fff;padding:8px 20px;border-radius:8px;font-weight:800;font-size:13px;">The Name is Trust 🏅</div>
+          </div>
+        </div>
+        <div class="why-float-card">
+          <div class="why-float-val">10+</div>
+          Years of Trust in<br>Chhatrapati Sambhajinagar
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div style="height:380px;background:linear-gradient(135deg,#1a1a1a 0%,#2a0e00 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px">
+          <div style="font-size:90px">🖥️</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:4px;color:var(--jb-red)">JB COMPUTERS</div>
+          <div style="font-family:'Fira Code',monospace;font-size:12px;color:rgba(255,255,255,0.4)">// THE NAME IS TRUST</div>
+        </div>
+        <div class="about-tag">Est. Since 2010+</div>
+      </div>
+      <div class="about-content reveal">
+        <div class="section-head">
+          <div class="section-label">Our Story</div>
+          <h2 class="section-title">ABOUT<br>JB COMPUTERS</h2>
+        </div>
+        <p class="about-text">JB Computers is your trusted IT solutions partner in Chhatrapati Sambhajinagar. We have been providing cutting-edge technology solutions, cybersecurity services, and quality electronics to homes and businesses across Maharashtra.</p>
+        <p class="about-text">From centralized IT management to Jio Fiber installations, from CCTV systems to gaming PCs — we are your one-stop tech destination. Our team of certified professionals ensures you get the best solutions at affordable prices.</p>
+        <div class="about-info-grid">
+          <div class="about-info-item">
+            <div class="about-info-label">📍 Location</div>
+            <div class="about-info-val">Shop No 13, Rajsarthi Apartment, CIDCO, Chhatrapati Sambhajinagar — 431003</div>
+          </div>
+          <div class="about-info-item">
+            <div class="about-info-label">📞 Phone</div>
+            <div class="about-info-val"><a href="tel:+919272956183" style="color:var(--jb-red)">+91 9272956183</a></div>
+          </div>
+          <div class="about-info-item">
+            <div class="about-info-label">🕐 Hours</div>
+            <div class="about-info-val">Mon–Sat: 10:00 AM – 9:00 PM<br><span style="color:var(--jb-red);font-size:11px">Opens 10:00 AM</span></div>
+          </div>
+          <div class="about-info-item">
+            <div class="about-info-label">🌐 Services</div>
+            <div class="about-info-val">IT Solutions · Cybersecurity · Electronics · ISP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">CONTACT US</h2>
+      <p class="section-sub">Have a question or need a quote? We're here to help.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Address</div>
+            <div class="contact-item-val">Shop No 13, Rajsarthi Apartment,<br>Beside Lenskart, Cannought Place N-5,<br>CIDCO, Chhatrapati Sambhajinagar,<br>Maharashtra 431003, India</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-val"><a href="tel:+919272956183" style="color:var(--jb-red)">+91 9272956183</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div>
+            <div class="contact-item-label">Business Hours</div>
+            <div class="contact-item-val">Monday – Saturday</div>
+            <div class="hours-badge">⏰ Opens at 10:00 AM</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🗺️</div>
+          <div>
+            <div class="contact-item-label">Google Maps Code</div>
+            <div class="contact-item-val">V9H7+8Q, Chhatrapati Sambhajinagar</div>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <div style="font-size:32px">🗺️</div>
+          <div class="map-hint">Tap to open location in Google Maps</div>
+          <a href="https://maps.google.com/?q=V9H7+8Q+Chhatrapati+Sambhajinagar+Maharashtra" target="_blank">
+            📍 Open in Google Maps
+          </a>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <div class="form-title">Send Us a Message</div>
+        <div class="form-sub">We'll get back to you as soon as possible.</div>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" placeholder="Rahul Sharma" id="formName">
+          </div>
+          <div class="form-field">
+            <label class="form-label">Phone</label>
+            <input type="tel" class="form-input" placeholder="+91 XXXXXXXXXX" id="formPhone">
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="rahul@example.com" id="formEmail">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Service Interested In</label>
+          <select class="form-input" id="formService">
+            <option value="">Select a service...</option>
+            <option>Cybersecurity Services</option>
+            <option>Network Security</option>
+            <option>IT Consulting</option>
+            <option>Data Recovery</option>
+            <option>Jio Fiber / Air Fiber</option>
+            <option>CCTV Installation</option>
+            <option>Laptop / Desktop Purchase</option>
+            <option>Gaming PC / Laptop</option>
+            <option>Biometric Device</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Message</label>
+          <textarea class="form-input" placeholder="Tell us about your requirement..." id="formMsg"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">
+          📨 Send Message
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-box">JB</div>
+          <div class="footer-logo-text">JB COMPUTERS</div>
+        </div>
+        <div class="footer-tagline">// THE NAME IS TRUST</div>
+        <p class="footer-desc">Your trusted IT solutions partner in Chhatrapati Sambhajinagar. Cybersecurity, electronics, internet services — all under one roof.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">Cybersecurity</a></li>
+          <li><a href="#services">Network Security</a></li>
+          <li><a href="#services">IT Consulting</a></li>
+          <li><a href="#services">Data Recovery</a></li>
+          <li><a href="#services">Cloud Security</a></li>
+          <li><a href="#services">Jio Fiber / Air Fiber</a></li>
+          <li><a href="#services">CCTV Installation</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Products</div>
+        <ul class="footer-links">
+          <li><a href="#products">Laptops &amp; Desktops</a></li>
+          <li><a href="#products">Gaming PCs</a></li>
+          <li><a href="#products">Refurbished PCs</a></li>
+          <li><a href="#products">CCTV Systems</a></li>
+          <li><a href="#products">Biometric Devices</a></li>
+          <li><a href="#products">Printers</a></li>
+          <li><a href="#products">Mantra MFS100</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Shop No 13, Rajsarthi Apt, CIDCO, Chhatrapati Sambhajinagar 431003
+        </div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81"/></svg>
+          <a href="tel:+919272956183" style="color:rgba(255,255,255,0.55)">+91 9272956183</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Mon–Sat: 10:00 AM – 9:00 PM
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 <span>JB Computers</span>. All rights reserved. The Name is Trust.</div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ CART DRAWER ═══ -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>🛒 Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <div class="cart-empty-icon">🛒</div>
+      <div style="font-weight:700;margin-bottom:6px">Cart is empty</div>
+      <div style="font-size:13px">Add some products!</div>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+    <div class="cart-total-row"><span>GST (18%)</span><span id="cartGst">₹0</span></div>
+    <div class="cart-total-big"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <button class="cart-checkout-btn" onclick="printInvoice()">🖨️ Generate Invoice</button>
+    <button class="cart-print-btn" onclick="whatsappOrder()">📱 Order via WhatsApp</button>
+  </div>
+</div>
+
+<!-- ═══ PRINT AREA ═══ -->
+<div id="print-area">
+  <div class="print-header">
+    <div class="print-biz-name">JB COMPUTERS</div>
+    <div class="print-tagline">THE NAME IS TRUST</div>
+    <div class="print-address">
+      Shop No 13, Rajsarthi Apartment, Beside Lenskart, Cannought Place N-5,<br>
+      CIDCO, Chhatrapati Sambhajinagar, Maharashtra 431003<br>
+      📞 +91 9272956183
+    </div>
+  </div>
+  <div class="print-divider"></div>
+  <div style="font-size:11px;margin-bottom:8px">
+    <strong>Invoice No:</strong> JBC-<span id="printInvNo"></span> &nbsp;&nbsp;
+    <strong>Date:</strong> <span id="printDate"></span>
+  </div>
+  <table class="print-table">
+    <thead>
+      <tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>
+    </thead>
+    <tbody id="printItems"></tbody>
+  </table>
+  <div class="print-divider"></div>
+  <div style="font-size:11px;text-align:right;margin-bottom:4px">GST (18%): ₹<span id="printGst"></span></div>
+  <div class="print-total"><span>TOTAL AMOUNT</span><span>₹<span id="printTotal"></span></span></div>
+  <div class="print-footer">
+    Thank you for shopping at JB Computers!<br>
+    "The Name is Trust" · +91 9272956183
+  </div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* ═══ DATA ═══ */
+const PRODUCTS = [
+  {id:1,name:'Gaming Laptop',desc:'High-performance gaming laptop with RTX graphics',price:65000,emoji:'💻',cat:'gaming',badge:'HOT'},
+  {id:2,name:'Gaming Desktop PC',desc:'Custom-built gaming rig with liquid cooling',price:55000,emoji:'🖥️',cat:'gaming',badge:'NEW'},
+  {id:3,name:'Refurbished Laptop',desc:'Certified refurbished, warranty included',price:18000,emoji:'♻️',cat:'refurbished',badge:'DEAL'},
+  {id:4,name:'Refurbished Desktop',desc:'Fully tested, cleaned and ready to use',price:12000,emoji:'🖥️',cat:'refurbished',badge:'DEAL'},
+  {id:5,name:'CCTV HD System (4 Cam)',desc:'1080p HD cameras with DVR and night vision',price:8500,emoji:'📹',cat:'security',badge:''},
+  {id:6,name:'CCTV IP System (8 Cam)',desc:'4MP IP cameras with NVR and remote access',price:22000,emoji:'📡',cat:'security',badge:'PRO'},
+  {id:7,name:'Biometric Attendance',desc:'Fingerprint + RFID attendance system',price:6500,emoji:'👆',cat:'security',badge:''},
+  {id:8,name:'Mantra MFS100',desc:'USB fingerprint scanner — Certified for UIDAI Aadhaar',price:2200,emoji:'🔏',cat:'security',badge:''},
+  {id:9,name:'Jio Fiber Connection',desc:'Ultra-fast fiber broadband — unlimited plans',price:699,emoji:'🌐',cat:'internet',badge:'JIO'},
+  {id:10,name:'Jio Air Fiber',desc:'Wireless 5G home broadband — no cables needed',price:599,emoji:'📡',cat:'internet',badge:'JIO'},
+  {id:11,name:'Business Laptop',desc:'Professional laptop for office and business use',price:42000,emoji:'💼',cat:'laptops',badge:''},
+  {id:12,name:'Ink Tank Printer',desc:'High-yield ink tank, print up to 6000 pages',price:14000,emoji:'🖨️',cat:'laptops',badge:''},
+];
+
+let cart = {};
+let currentFilter = 'all';
+
+function renderProducts(filter='all',search=''){
+  const grid=document.getElementById('productsGrid');
+  const filtered=PRODUCTS.filter(p=>{
+    const matchCat=filter==='all'||p.cat===filter;
+    const matchSearch=!search||p.name.toLowerCase().includes(search.toLowerCase())||p.desc.toLowerCase().includes(search.toLowerCase());
+    return matchCat&&matchSearch;
+  });
+  grid.innerHTML=filtered.map(p=>`
+    <div class="product-card reveal">
+      <div class="product-img">
+        ${p.badge?`<div class="product-badge">${p.badge}</div>`:''}
+        <span>${p.emoji}</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">${p.cat.toUpperCase()}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">₹${p.price.toLocaleString('en-IN')}<br><span>${p.cat==='internet'?'/month':'onwards'}</span></div>
+          <button class="add-cart-btn" id="cartBtn${p.id}" onclick="addToCart(${p.id})">
+            🛒 Add
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+function setFilter(cat,btn){
+  currentFilter=cat;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat,document.getElementById('searchInput').value);
+}
+
+function filterProducts(q){
+  renderProducts(currentFilter,q);
+}
+
+/* ═══ CART ═══ */
+function addToCart(id){
+  const p=PRODUCTS.find(x=>x.id===id);
+  if(!p)return;
+  cart[id]={...p,qty:(cart[id]?.qty||0)+1};
+  updateCartUI();
+  const btn=document.getElementById('cartBtn'+id);
+  if(btn){btn.classList.add('added');btn.textContent='✓ Added';setTimeout(()=>{btn.classList.remove('added');btn.textContent='🛒 Add'},1500);}
+  showToast(`${p.emoji} ${p.name} added to cart!`,'success');
+}
+
+function removeFromCart(id){
+  delete cart[id];
+  updateCartUI();
+}
+
+function changeQty(id,delta){
+  if(!cart[id])return;
+  cart[id].qty+=delta;
+  if(cart[id].qty<=0)delete cart[id];
+  updateCartUI();
+}
+
+function updateCartUI(){
+  const items=Object.values(cart);
+  const total=items.reduce((s,i)=>s+i.price*i.qty,0);
+  const gst=Math.round(total*0.18);
+  const grand=total+gst;
+  const badge=document.getElementById('cartBadge');
+  badge.textContent=items.reduce((s,i)=>s+i.qty,0);
+  const itemsEl=document.getElementById('cartItems');
+  const footer=document.getElementById('cartFooter');
+  const empty=document.getElementById('cartEmpty');
+  if(!items.length){
+    empty.style.display='block';footer.style.display='none';
+    itemsEl.innerHTML='';itemsEl.appendChild(empty);return;
+  }
+  empty.style.display='none';footer.style.display='block';
+  itemsEl.innerHTML=items.map(item=>`
+    <div class="cart-item-row">
+      <div class="cart-item-emoji">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">₹${(item.price*item.qty).toLocaleString('en-IN')}</div>
+        <div class="cart-qty-ctrl">
+          <button class="cart-qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="cart-qty-val">${item.qty}</span>
+          <button class="cart-qty-btn" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${item.id})">✕</button>
+    </div>
+  `).join('');
+  document.getElementById('cartSubtotal').textContent='₹'+total.toLocaleString('en-IN');
+  document.getElementById('cartGst').textContent='₹'+gst.toLocaleString('en-IN');
+  document.getElementById('cartTotal').textContent='₹'+grand.toLocaleString('en-IN');
+}
+
+function toggleCart(){
+  document.getElementById('cartOverlay').classList.toggle('open');
+  document.getElementById('cartDrawer').classList.toggle('open');
+}
+
+/* ═══ INVOICE PRINT ═══ */
+function printInvoice(){
+  const items=Object.values(cart);
+  if(!items.length)return;
+  const total=items.reduce((s,i)=>s+i.price*i.qty,0);
+  const gst=Math.round(total*0.18);
+  const grand=total+gst;
+  document.getElementById('printInvNo').textContent=Math.floor(Math.random()*90000+10000);
+  document.getElementById('printDate').textContent=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  document.getElementById('printItems').innerHTML=items.map(i=>`
+    <tr><td>${i.emoji} ${i.name}</td><td>${i.qty}</td><td>₹${i.price.toLocaleString('en-IN')}</td><td>₹${(i.price*i.qty).toLocaleString('en-IN')}</td></tr>
+  `).join('');
+  document.getElementById('printGst').textContent=gst.toLocaleString('en-IN');
+  document.getElementById('printTotal').textContent=grand.toLocaleString('en-IN');
+  document.getElementById('print-area').style.display='block';
+  window.print();
+  document.getElementById('print-area').style.display='none';
+}
+
+function whatsappOrder(){
+  const items=Object.values(cart);
+  if(!items.length)return;
+  const total=items.reduce((s,i)=>s+i.price*i.qty,0);
+  const gst=Math.round(total*0.18);
+  const grand=total+gst;
+  const lines=items.map(i=>`• ${i.emoji} ${i.name} × ${i.qty} = ₹${(i.price*i.qty).toLocaleString('en-IN')}`).join('\n');
+  const msg=`🛒 *JB Computers — Order Inquiry*\n\n${lines}\n\n💰 Subtotal: ₹${total.toLocaleString('en-IN')}\n🧾 GST (18%): ₹${gst.toLocaleString('en-IN')}\n✅ *Total: ₹${grand.toLocaleString('en-IN')}*\n\nPlease confirm availability and delivery.`;
+  window.open(`https://wa.me/919272956183?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+/* ═══ FORM ═══ */
+function submitForm(){
+  const name=document.getElementById('formName').value.trim();
+  const phone=document.getElementById('formPhone').value.trim();
+  if(!name||!phone){showToast('Please fill name and phone number','');return;}
+  const service=document.getElementById('formService').value;
+  const msg=document.getElementById('formMsg').value;
+  const wa=`👋 *New Inquiry — JB Computers*\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Service:* ${service||'General'}\n*Message:* ${msg||'No message'}`;
+  window.open(`https://wa.me/919272956183?text=${encodeURIComponent(wa)}`,'_blank');
+  showToast('Message sent! We\'ll contact you soon.','success');
+}
+
+/* ═══ NAVBAR SCROLL ═══ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40);
+});
+
+/* ═══ MOBILE MENU ═══ */
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+/* ═══ TOAST ═══ */
+function showToast(msg,type=''){
+  const wrap=document.getElementById('toastWrap');
+  const el=document.createElement('div');
+  el.className='toast'+(type?' '+type:'');
+  el.textContent=msg;
+  wrap.appendChild(el);
+  setTimeout(()=>el.remove(),3000);
+}
+
+/* ═══ SCROLL REVEAL ═══ */
+function observeReveal(){
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>obs.observe(el));
+}
+
+/* ═══ INIT ═══ */
+renderProducts();
+observeReveal();
+document.addEventListener('DOMContentLoaded',()=>{observeReveal();});
+</script>
+</body>
+</html>
